@@ -6,6 +6,8 @@ const crypto = require('crypto');
 
 const app = express();
 app.use(express.json({ limit: '50mb' }));
+// This server only answers the website's forms and the admin page; none of its addresses belong in search results.
+app.use((req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
