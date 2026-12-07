@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/landing.css?v=92066a05">
+<link rel="stylesheet" href="/assets/landing.css?v=cdd6a7dd">
 <link rel="preload" as="image" href="/images/pages/home/hero-maroon-dial.webp" type="image/webp">
 <script>
 // Old one-page links (/#gallery, /?family=gmt and so on) go to the new pages.
@@ -141,13 +141,11 @@ if(f){location.replace("/build-your-watch/?family="+encodeURIComponent(f));retur
 </main>
 <a class="review-float" id="reviewFloat" href="https://www.google.com/search?q=Martin+Watch+Co#lrd=0x8640abf41fabce9b:0xc3201d73464afc63,3,,,," target="_blank" rel="noopener" aria-label="Leave us a Google review (opens in a new tab)"><span aria-hidden="true">★</span> Google review</a>
 <script>
-// floating review button: shows once the review section has scrolled past, hides again over the footer
+// floating review button: shows once the review section has scrolled past and stays for the rest of the page
 document.addEventListener('DOMContentLoaded', function () {
-  var btn = document.getElementById('reviewFloat'), sec = document.getElementById('review'), foot = document.querySelector('.site-footer');
+  var btn = document.getElementById('reviewFloat'), sec = document.getElementById('review');
   if (!btn || !sec || !('IntersectionObserver' in window)) return;
-  var past = false, footIn = false, set = function () { btn.classList.toggle('show', past && !footIn); };
-  new IntersectionObserver(function (e) { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; set(); }).observe(sec);
-  if (foot) new IntersectionObserver(function (e) { footIn = e[0].isIntersecting; set(); }).observe(foot);
+  new IntersectionObserver(function (e) { btn.classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(sec);
 });
 </script>
 

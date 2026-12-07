@@ -550,3 +550,4 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--gold); li
   .review-float.show { transform: translate(50%, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .review-float { transition: none; } }
+.home .site-footer { padding-bottom: 5.5rem; }   /* room so the floating review button never covers the footer text */
