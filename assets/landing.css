@@ -529,25 +529,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--gold); li
 /* ── Gifts: six order steps in two rows ── */
 #how-orders-work { scroll-margin-top: 5rem; }
 
-/* ── Google review invitation (homepage) ── */
-.home-review { text-align: center; padding: 3.4rem 0 3.6rem; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 55% 100% at 50% 0%, #241d12 0%, #12100c 45%, #090909 80%); }
-.home-review-stars { font-size: 2.4rem; letter-spacing: 0.32em; margin-right: -0.32em; color: var(--gold); line-height: 1; text-shadow: 0 0 22px rgba(201, 168, 76, 0.35); margin-bottom: 1.2rem; }
-.home-review-title { font-size: clamp(2rem, 3.6vw, 3rem); text-wrap: balance; margin-bottom: 0.9rem; }
-.home-review-lede { color: var(--text); font-size: 1.08rem; max-width: 34rem; margin: 0 auto 1.9rem; }
-.btn-review { background: var(--gold); color: var(--black); font-weight: 600; }
-.btn-review:hover, .btn-review:focus-visible { background: var(--gold-light); border-color: var(--gold-light); color: var(--black); }
-.btn-review svg { width: 1.15rem; height: 1.15rem; }
-.home-review-note { margin-top: 1rem; font-size: 0.82rem; letter-spacing: 0.08em; color: var(--muted); }
-.review-float { position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 60; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.25rem 0.7rem; background: var(--gold); color: var(--black); text-decoration: none; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 999px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.25s, transform 0.25s, background 0.2s; }
-.review-float.show { opacity: 1; transform: none; pointer-events: auto; }
-.review-float:hover, .review-float:focus-visible { background: var(--gold-light); }
-@media (max-width: 640px) {
-  .home-review { padding: 2.6rem 0 2.8rem; }
-  .home-review-stars { font-size: 1.9rem; }
-  .home-review-lede { font-size: 1rem; }
-  .btn-review { font-size: 0.82rem; padding: 0.95rem 1.3rem 0.85rem; }
-  .review-float { right: 50%; transform: translate(50%, 14px); bottom: 1rem; }
-  .review-float.show { transform: translate(50%, 0); }
-}
-@media (prefers-reduced-motion: reduce) { .review-float { transition: none; } }
-.home .site-footer { padding-bottom: 5.5rem; }   /* room so the floating review button never covers the footer text */
+/* "Google review" button beside the social icons (the header stays on screen while scrolling) */
+.header-actions { display: flex; align-items: center; gap: 1.3rem; }
+.header-review { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.95rem 0.42rem; background: #C9A84C; color: #090909; text-decoration: none; border-radius: 999px; white-space: nowrap;
+  font-family: 'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.2; transition: background 0.2s; }
+.header-review:hover, .header-review:focus-visible { background: #E8D5A3; color: #090909; }
+.header-review .hr-short { display: none; }
+@media (max-width: 900px) { .header-actions { margin-left: auto; } .header-actions + .menu-toggle { margin-left: 0; } }
+@media (max-width: 440px) { .site-header .wrap { gap: 0.7rem; } .site-header .brand { flex-shrink: 0; } .site-header .brand-sub { white-space: nowrap; } .header-review { padding: 0.45rem 0.75rem 0.38rem; font-size: 0.68rem; letter-spacing: 0.1em; } .header-review .hr-long { display: none; } .header-review .hr-short { display: inline; } .header-actions { gap: 0.8rem; } }
+@media (max-width: 400px) { .site-header .wrap { padding: 0 0.9rem; gap: 0.55rem; } .site-header .brand-name { font-size: 1.35rem; } .site-header .brand-sub { font-size: 0.62rem; letter-spacing: 0.26em; } .header-review { padding: 0.42rem 0.65rem 0.36rem; font-size: 0.64rem; letter-spacing: 0.08em; gap: 0.35rem; } .menu-toggle summary { padding: 0.5rem 0.65rem 0.4rem; letter-spacing: 0.12em; font-size: 0.78rem; } }
